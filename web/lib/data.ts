@@ -166,26 +166,20 @@ export interface RetrievalQuery {
   rationale: string;
 }
 
-export function scoreColor(score: number): string {
-  if (score >= 0.9) return "score-bar-high";
-  if (score >= 0.7) return "score-bar-mid";
-  return "score-bar-low";
+export interface AnswerKeyCheck {
+  spans_total: number;
+  spans_matchable: number;
+  queries_total: number;
+  queries_matchable: number;
+  queries: Record<string, boolean[]>;
 }
 
-export function scoreTag(score: number): string {
-  if (score >= 0.9) return "tag-pass";
-  if (score >= 0.7) return "tag-mid";
-  return "tag-fail";
+/** Short names people recognise, for the three golden trials. */
+export function shortTitle(doc: SchemaDoc): string {
+  return { actt1: "ACTT-1, remdesivir", area3: "DAPA-CKD, dapagliflozin", onc1: "CheckMate 017, nivolumab" }[doc.doc_id] ?? doc.title;
 }
 
-export function fmtScore(n: number): string {
-  return n.toFixed(4);
-}
-
-export function fmtVal(v: unknown): string {
-  if (v === null || v === undefined) return "(null)";
-  if (typeof v === "boolean") return v ? "true" : "false";
-  if (Array.isArray(v)) return v.length === 0 ? "[]" : JSON.stringify(v);
-  if (typeof v === "object") return JSON.stringify(v);
-  return String(v);
+/** Model keys contain ":" or "/", which read badly in a URL. */
+export function modelSlug(model: string): string {
+  return model.replace(/[:/]/g, "-");
 }

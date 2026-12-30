@@ -1,0 +1,80 @@
+{
+  "spans_total": 42,
+  "spans_matchable": 9,
+  "queries_total": 15,
+  "queries_matchable": 8,
+  "queries": {
+    "actt1-r1": [
+      true,
+      true
+    ],
+    "actt1-r2": [
+      true,
+      false,
+      false
+    ],
+    "actt1-r3": [
+      false,
+      false,
+      false
+    ],
+    "actt1-r4": [
+      true,
+      false,
+      false
+    ],
+    "actt1-r5": [
+      false,
+      true
+    ],
+    "area3-r1": [
+      false,
+      false,
+      false
+    ],
+    "area3-r2": [
+      false,
+      false,
+      true
+    ],
+    "area3-r3": [
+      false,
+      false,
+      false
+    ],
+    "area3-r4": [
+      false,
+      true,
+      false
+    ],
+    "area3-r5": [
+      false,
+      false,
+      false
+    ],
+    "onc1-r1": [
+      false,
+      false
+    ],
+    "onc1-r2": [
+      false,
+      false,
+      true
+    ],
+    "onc1-r3": [
+      false,
+      false,
+      true
+    ],
+    "onc1-r4": [
+      false,
+      false,
+      false
+    ],
+    "onc1-r5": [
+      false,
+      false,
+      false
+    ]
+  }
+}
