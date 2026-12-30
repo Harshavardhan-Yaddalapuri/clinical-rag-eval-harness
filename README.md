@@ -73,6 +73,9 @@ assumption that hybrid fusion always wins. That is exactly why the harness exist
 strategy choices are measured, not assumed. Per-document breakdowns show all strategies
 struggle on onc1 and area3 (shorter, more dense protocol text with fewer distinct
 sections to chunk), while actt1 (longer, more structured) is where retrieval works.
+Part of that gap is the answer key: `scripts/check_answer_key.py` shows that 7 of the 15
+queries have no expected span that any chunk can match (paraphrased quotes, or section
+names the protocol does not use), so every strategy scores zero on them.
 A larger corpus or tuned RRF weight may change the ordering; the harness exists to tell
 us when it does. Per-query detail is in the committed artifact.
 
@@ -141,7 +144,7 @@ data/golden/<doc>/   source.md, golden.json, retrieval.json, raw_api.json
 shared/              schema.json (single contract) + prompts
 harness/             chunking, retrieval, retrieval_eval, extract, eval, cli
 evals/               committed run artifacts + baseline
-web/                 Next.js scorecard-first viewer + live /api/run (reads a committed
+web/                 Next.js viewer (Search, Extraction) + live /api/run (reads a committed
                      snapshot of evals/data/shared under web/; refresh with
                      `node web/scripts/sync-snapshot.mjs` after re-running evals)
 tests/               pytest (no network, 160 tests, 89% coverage)

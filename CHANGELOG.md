@@ -6,6 +6,23 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Changed
+- Web viewer rebuilt. The Search page puts the 15 questions and the three
+  retrieval methods beside the real protocol, with the answer passages
+  highlighted. The Extraction page compares each field with the golden answer
+  for every model. `/documents/<id>` links redirect to the new pages.
+
+### Added
+- `scripts/check_answer_key.py` writes `evals/answer_key_check.json`: which
+  golden spans any chunk can match. Today 8 of 15 queries and 9 of 42 spans can.
+  The viewer marks the rest as "can't be scored" instead of "missed". Scoring
+  is unchanged.
+
+### Fixed
+- Live extraction from the viewer: the form post reached `/api/run` in a shape
+  the route could not read, and replaced the page with raw JSON.
+- The field link for `deepseek-v4-pro:0813` led to "not found".
+
 ## [1.0.0] - 2026-08-20
 
 ### Added

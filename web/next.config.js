@@ -7,6 +7,7 @@ const nextConfig = {
   // so we declare the globs explicitly per route.
   outputFileTracingIncludes: {
     "/": ["./evals/**/*", "./data/**/*", "./shared/**/*"],
+    "/extraction": ["./evals/**/*", "./data/**/*", "./shared/**/*"],
     "/documents/[id]": ["./evals/**/*", "./data/**/*", "./shared/**/*"],
     "/api/run": ["./evals/**/*", "./data/**/*", "./shared/**/*"],
     "/api/retrieval": ["./evals/**/*", "./data/**/*", "./shared/**/*"],
